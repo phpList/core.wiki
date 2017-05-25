@@ -16,6 +16,7 @@ Get the phpList REST API V2 running as quickly as possible while not painting th
 * It should be possible to automatically deploy the initial installation and any updates to an installation using an established deployment solution like TYPO3 Surf (PHP) or Capistrano (Ruby), making updates to multiple (even hundreds of) installations extremely efficient.
 * It should also be possible to create and update an installation via SFTP and the web frontend (i.e., without having shell access to the server and without and existing installation of Composer).
 * Have a proper separation of concerns with domain models, repositories, services, controllers etc.
+* While writing code, we will keep an eye on performance so that we won't have code that has data structures or algorithms that are know to be slow or that will block us from improving performance.
 
 
 # PHP language level and license
@@ -43,7 +44,7 @@ This (i.e., the downloaded package) is also the place where configuration files 
 ## phplist/phpList
 
 This module is the phpList 4 core. It will have the following responsibilities:
-* provide access to the DB via Doctrine models and repositories (and raw SQL for performance-critical parts that do not need the models)
+* provide access to the DB via Doctrine ORM models and repositories (and the Doctrine QueryBuilder or DQL for performance-critical parts where Doctrine ORM is too slow)
 * routing (which the web frontend and REST API will use)
 * authentication (which the web frontend and REST API will use)
 * logging
