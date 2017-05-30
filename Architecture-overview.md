@@ -35,13 +35,13 @@ phpList 4 can be installed next to phpList 3, and both are intended to happily s
 
 ## phplist/base-distribution
 
-This Compose package will be the basis of a new site. It will pull in the `phplist/phpList` module (the core) and by default also the `phplist/rest-api` module (the new REST API package) and (in the future) the `phplist/web-frontend` module (all via Composer). Both dependencies are optional.
+This Compose package will be the basis of a new site. It will pull in the `phplist/phplist4-core` module (the core) and by default also the `phplist/rest-api` module (the new REST API package) and (in the future) the `phplist/web-frontend` module (all via Composer). Both dependencies are optional.
 
 This package is intended to be cloned and then modified. It is not intended to be updated via Composer after the initial install (although updating the dependencies via `composer update` is fine).
 
 This (i.e., the downloaded package) is also the place where configuration files will be stored (or symlinked to).
 
-## phplist/phpList
+## phplist/phplist4-core
 
 This module is the phpList 4 core. It will have the following responsibilities:
 * provide access to the DB via Doctrine ORM models and repositories (and the Doctrine QueryBuilder or DQL for performance-critical parts where Doctrine ORM is too slow)
@@ -57,7 +57,7 @@ This module should not be modified locally. It should be updated via Composer.
 
 ## phplist/rest-api
 
-This module will be the new REST API. It will use functionality from `phplist/phpList`. It will not contain any SQL queries, but use functionality from the new core for DB access.
+This module will be the new REST API. It will use functionality from `phplist/phplist4-core`. It will not contain any SQL queries, but use functionality from the new core for DB access.
 
 This module is optional, i.e. it will be possible to run phpList 4 without the REST API.
 
