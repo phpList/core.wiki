@@ -1,1 +1,1 @@
-Welcome to the phpList wiki!
+Welcome to the phpList 4 wiki!
