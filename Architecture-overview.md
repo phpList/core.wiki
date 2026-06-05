@@ -21,7 +21,7 @@ Get the phpList REST API V2 running as quickly as possible while not painting th
 
 # PHP language level and license
 
-* PHP ~7.x (currently 7.0 and 7.1)
+* PHP ^8.1 (currently 8.1)
 * AGPL (except for the base distribution, which is intended to be modified for each individual installation, and which will contain practically no code, which will be GPL)
 
 
@@ -35,13 +35,13 @@ phpList 4 can be installed next to phpList 3, and both are intended to happily s
 
 ## phplist/base-distribution
 
-This Compose package will be the basis of a new site. It will pull in the `phplist/phplist4-core` module (the core) and by default also the `phplist/rest-api` module (the new REST API package) and (in the future) the `phplist/web-frontend` module (all via Composer). Both dependencies are optional.
+This Compose package will be the basis of a new site. It will pull in the `phplist/core` module (the core) and by default also the `phplist/rest-api` module (the new REST API package) and the `phplist/web-frontend` module (all via Composer). Both dependencies are optional.
 
 This package is intended to be cloned and then modified. It is not intended to be updated via Composer after the initial install (although updating the dependencies via `composer update` is fine).
 
 This (i.e., the downloaded package) is also the place where configuration files will be stored (or symlinked to).
 
-## phplist/phplist4-core
+## phplist/core
 
 This module is the phpList 4 core. It will have the following responsibilities:
 * provide access to the DB via Doctrine ORM models and repositories (and the Doctrine QueryBuilder or DQL for performance-critical parts where Doctrine ORM is too slow)
@@ -49,21 +49,19 @@ This module is the phpList 4 core. It will have the following responsibilities:
 * authentication (which the web frontend and REST API will use)
 * logging
 * a script for tasks to be called from the command line (or a cron job)
-* tasks to create and update the DB schema
-
-The existing code in this repository will be replaced by new code bit by bit.
+* migrations to create and update the DB schema
 
 This module should not be modified locally. It should be updated via Composer.
 
 ## phplist/rest-api
 
-This module will be the new REST API. It will use functionality from `phplist/phplist4-core`. It will not contain any SQL queries, but use functionality from the new core for DB access.
+This module will be the new REST API. It will use functionality from `phplist/core`. It will not contain any SQL queries, but use functionality from the new core for DB access.
 
 This module is optional, i.e. it will be possible to run phpList 4 without the REST API.
 
-## phplist/web-frontend (later)
+## phplist/web-frontend
 
-This module can be created later. It will contain the web frontend for phpList 4. It will not contain any SQL queries, but use functionality from the new core for DB access.
+It contain the web frontend for phpList 4. It will not contain any SQL queries, but use functionality from the new core for DB access.
 
 This module is optional, i.e. it will be possible to run phpList 4 without a web frontend.
 
@@ -78,7 +76,5 @@ Maybe we won't need this and can continue shipping the new phpList as a ZIP pack
 
 All related repositories will
 * be available as Composer packages on Packagist (including a badge)
-* will have a Travis CI task  (including a badge)
+* will have GitHub Actions workflows  (including a badge)
 * have the code checked with the PHP linter, PHPCS, PHPMD, https://github.com/phpstan/phpstan and unit tests (if applicable)
-
-For the existing repository `phpList` (phpList 4), the CI checks will only cover the new code, not the existing code.
